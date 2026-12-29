@@ -73,13 +73,7 @@
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
-      background-color: #0b2239;
-      background-image:
-        radial-gradient(at 15% 20%, rgba(20, 184, 166, 0.42) 0px, transparent 52%),
-        radial-gradient(at 85% 15%, rgba(37, 99, 235, 0.45) 0px, transparent 50%),
-        radial-gradient(at 78% 85%, rgba(124, 58, 237, 0.35) 0px, transparent 52%),
-        radial-gradient(at 18% 85%, rgba(6, 182, 212, 0.32) 0px, transparent 50%),
-        linear-gradient(135deg, #0f172a 0%, #0f3a4a 48%, #1e295b 100%);
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 35%, #fef3c7 68%, #dcfce7 100%);
       position: relative;
       overflow: hidden;
     }
@@ -90,7 +84,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0.72;
+      opacity: 1;
       overflow: hidden;
     }
 
@@ -99,12 +93,13 @@
       z-index: 2;
       width: 100%;
       max-width: 520px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.91);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-top: 5px solid var(--primary);
       border-radius: 24px;
-      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.35);
       padding: 34px 32px 28px;
       animation: fadeUp 0.45s ease-out;
     }
@@ -1044,39 +1039,125 @@
   <section id="login-screen">
     <svg class="login-bg-decor" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <pattern id="sci-grid" width="44" height="44" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.2" fill="rgba(255,255,255,0.16)" />
-        </pattern>
-        <linearGradient id="ray-grad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38" />
-          <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.04" />
+        <linearGradient id="sky-dawn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0284c7" />
+          <stop offset="32%" stop-color="#7dd3fc" />
+          <stop offset="58%" stop-color="#fef3c7" />
+          <stop offset="78%" stop-color="#fde68a" />
+          <stop offset="100%" stop-color="#bbf7d0" />
+        </linearGradient>
+        <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
+          <stop offset="35%" stop-color="#fde047" stop-opacity="0.85" />
+          <stop offset="70%" stop-color="#fb923c" stop-opacity="0.25" />
+          <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="mt-far" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#0f766e" stop-opacity="0.55" />
+        </linearGradient>
+        <linearGradient id="mt-mid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0f766e" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#115e59" stop-opacity="0.85" />
+        </linearGradient>
+        <linearGradient id="field-left" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4ade80" />
+          <stop offset="60%" stop-color="#16a34a" />
+          <stop offset="100%" stop-color="#15803d" />
+        </linearGradient>
+        <linearGradient id="field-right" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#86efac" />
+          <stop offset="55%" stop-color="#22c55e" />
+          <stop offset="100%" stop-color="#15803d" />
+        </linearGradient>
+        <linearGradient id="river-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9" />
+          <stop offset="30%" stop-color="#38bdf8" />
+          <stop offset="100%" stop-color="#0284c7" />
         </linearGradient>
       </defs>
-      <rect width="1440" height="900" fill="url(#sci-grid)" />
-      <!-- Orbital atom motif (top-left) -->
-      <g transform="translate(185,180)" stroke="rgba(153,246,228,0.24)" stroke-width="2" fill="none">
-        <circle cx="0" cy="0" r="12" fill="rgba(45,212,191,0.25)" stroke="none" />
-        <ellipse cx="0" cy="0" rx="115" ry="38" transform="rotate(25)" />
-        <ellipse cx="0" cy="0" rx="115" ry="38" transform="rotate(-35)" />
-        <ellipse cx="0" cy="0" rx="115" ry="38" transform="rotate(85)" />
+
+      <!-- Bầu trời bình minh quê hương -->
+      <rect width="1440" height="900" fill="url(#sky-dawn)" />
+
+      <!-- Mặt trời buổi sáng -->
+      <circle cx="290" cy="245" r="190" fill="url(#sun-glow)" />
+      <circle cx="290" cy="245" r="52" fill="#fef9c3" opacity="0.95" />
+
+      <!-- Mây bồng bềnh -->
+      <g fill="rgba(255,255,255,0.68)">
+        <path d="M 120 155 Q 155 120 205 135 Q 245 105 295 132 Q 335 130 350 158 Z" />
+        <path d="M 980 120 Q 1030 80 1095 100 Q 1150 68 1215 98 Q 1265 95 1285 126 Z" />
+        <path d="M 1140 230 Q 1180 202 1230 215 Q 1275 190 1320 215 Q 1355 215 1368 235 Z" opacity="0.7" />
       </g>
-      <!-- Molecular hexagon lattice (bottom-left) -->
-      <g transform="translate(140,680)" stroke="rgba(191,219,254,0.22)" stroke-width="2" fill="none">
-        <polygon points="0,-52 45,-26 45,26 0,52 -45,26 -45,-26" />
-        <polygon points="90,-52 135,-26 135,26 90,52 45,26 45,-26" />
-        <circle cx="0" cy="-52" r="4" fill="rgba(191,219,254,0.4)" />
-        <circle cx="45" cy="-26" r="4" fill="rgba(153,246,228,0.4)" />
-        <circle cx="90" cy="52" r="4" fill="rgba(191,219,254,0.4)" />
+
+      <!-- Đàn cò / chim bay trên bầu trời -->
+      <g fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.45">
+        <path d="M 1030 205 Q 1042 194 1052 205 Q 1062 194 1074 205" />
+        <path d="M 1085 182 Q 1095 173 1103 182 Q 1111 173 1121 182" />
+        <path d="M 1130 218 Q 1139 210 1146 218 Q 1153 210 1162 218" />
+        <path d="M 410 165 Q 419 156 427 165 Q 435 156 444 165" />
       </g>
-      <!-- Sound wave motif (top-right) -->
-      <path d="M 1030 165 Q 1075 95 1120 165 T 1210 165 T 1300 165 T 1390 165" fill="none" stroke="rgba(196,181,253,0.28)" stroke-width="2.5" />
-      <path d="M 1050 195 Q 1095 145 1140 195 T 1230 195 T 1320 195 T 1410 195" fill="none" stroke="rgba(147,197,253,0.22)" stroke-width="2" />
-      <!-- Magnetic field / optics motif (bottom-right) -->
-      <g transform="translate(1230,680)" fill="none">
-        <path d="M -110 0 C -110 -85, 110 -85, 110 0" stroke="rgba(153,246,228,0.24)" stroke-width="2" />
-        <path d="M -110 0 C -110 85, 110 85, 110 0" stroke="rgba(153,246,228,0.24)" stroke-width="2" />
-        <path d="M -140 0 C -140 -125, 140 -125, 140 0" stroke="rgba(191,219,254,0.16)" stroke-width="1.8" stroke-dasharray="6 6" />
-        <line x1="-180" y1="-90" x2="160" y2="55" stroke="url(#ray-grad)" stroke-width="3" />
+
+      <!-- Dãy núi xa mờ sương -->
+      <path d="M 0 510 Q 170 360 360 460 Q 540 330 760 445 Q 980 315 1200 430 Q 1340 370 1440 420 L 1440 620 L 0 620 Z" fill="url(#mt-far)" />
+
+      <!-- Dãy núi gần xanh thẫm -->
+      <path d="M 0 555 Q 130 440 290 520 Q 480 410 680 515 Q 890 425 1110 510 Q 1280 435 1440 500 L 1440 660 L 0 660 Z" fill="url(#mt-mid)" />
+
+      <!-- Sương sớm dưới chân núi -->
+      <rect x="0" y="510" width="1440" height="80" fill="rgba(255,255,255,0.22)" />
+
+      <!-- Cánh đồng lúa & đồi cỏ quê hương -->
+      <path d="M 0 595 Q 340 540 720 590 Q 1100 545 1440 585 L 1440 900 L 0 900 Z" fill="url(#field-left)" />
+      <path d="M 0 665 Q 380 615 740 675 Q 1120 620 1440 670 L 1440 900 L 0 900 Z" fill="url(#field-right)" opacity="0.88" />
+
+      <!-- Đường bờ ruộng uốn lượn vàng nắng -->
+      <path d="M 0 720 Q 260 685 520 730" fill="none" stroke="rgba(254, 240, 138, 0.45)" stroke-width="4" />
+      <path d="M 920 735 Q 1180 695 1440 730" fill="none" stroke="rgba(254, 240, 138, 0.45)" stroke-width="4" />
+
+      <!-- Dòng sông quê hương uốn lượn phản chiếu nắng -->
+      <path d="M 520 580 C 610 610, 440 680, 620 740 C 780 795, 580 855, 840 900 L 1160 900 C 860 850, 990 780, 810 730 C 640 680, 740 610, 610 580 Z" fill="url(#river-grad)" />
+
+      <!-- Con thuyền nhỏ trên sông -->
+      <g transform="translate(765,755)">
+        <path d="M -28 0 Q 0 12 28 0 L 20 -5 L -20 -5 Z" fill="#78350f" />
+        <line x1="-4" y1="-5" x2="10" y2="-22" stroke="#451a03" stroke-width="2" />
+      </g>
+
+      <!-- Mái nhà làng quê & lũy tre / hàng dừa bên sông (trái & phải) -->
+      <g transform="translate(105,575)">
+        <rect x="0" y="18" width="52" height="28" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+        <polygon points="-6,18 26,-4 58,18" fill="#dc2626" />
+        <rect x="19" y="27" width="14" height="19" fill="#92400e" />
+      </g>
+      <g transform="translate(190,588)">
+        <rect x="0" y="15" width="40" height="22" fill="#fef9c3" stroke="#b45309" stroke-width="1.5" />
+        <polygon points="-5,15 20,-3 45,15" fill="#ea580c" />
+      </g>
+
+      <!-- Rặng dừa & cây xanh quê hương bên phải -->
+      <g transform="translate(1220,575)" fill="#166534">
+        <circle cx="0" cy="20" r="34" opacity="0.9" />
+        <circle cx="48" cy="14" r="42" fill="#15803d" opacity="0.95" />
+        <circle cx="95" cy="24" r="36" opacity="0.9" />
+      </g>
+      <!-- Cây dừa nghiêng bên sông -->
+      <g transform="translate(1150,625)">
+        <path d="M 0 65 Q -12 25 -26 -15" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round" />
+        <g transform="translate(-26,-15)" fill="#15803d">
+          <path d="M 0 0 Q -26 -10 -38 8 Q -18 2 0 0 Z" />
+          <path d="M 0 0 Q -14 -28 -36 -20 Q -14 -12 0 0 Z" />
+          <path d="M 0 0 Q 12 -28 34 -18 Q 14 -10 0 0 Z" />
+          <path d="M 0 0 Q 28 -8 40 12 Q 18 2 0 0 Z" />
+        </g>
+      </g>
+
+      <!-- Lũy tre xanh bên trái -->
+      <g transform="translate(45,630)" fill="#166534">
+        <circle cx="15" cy="15" r="38" opacity="0.92" />
+        <circle cx="58" cy="8" r="44" fill="#15803d" opacity="0.95" />
+        <circle cx="102" cy="22" r="32" opacity="0.88" />
       </g>
     </svg>
 
