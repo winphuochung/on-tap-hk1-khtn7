@@ -1,0 +1,15 @@
+# Antigravity / AI Agent toolkit folders & config
+.agent/
+.agents/
+.shared/
+agents/
+rules/
+scripts/
+skills/
+tasks/
+workflows/
+ARCHITECTURE.md
+mcp_config.json
+
+# Exceeds GitHub 100 MB file size limit (127.3 MB)
+SGK Khoa học tự nhiên 7-mau.pdf
