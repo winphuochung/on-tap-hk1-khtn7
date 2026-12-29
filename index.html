@@ -99,14 +99,32 @@
       z-index: 2;
       width: 100%;
       max-width: 500px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(180deg, #f8fcff 0%, #fffdf7 48%, #f2fbf6 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 26px;
       box-shadow: 0 28px 64px rgba(2, 6, 23, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.3);
       padding: 34px 32px 28px;
+      overflow: hidden;
       animation: fadeUp 0.45s ease-out;
+    }
+
+    .login-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .login-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-card .form-control {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
     }
 
     @keyframes fadeUp {
@@ -1050,7 +1068,84 @@
     </div>
 
     <div class="login-card">
-      <div class="login-header">
+      <!-- Tranh màu nước phong cảnh làng quê dịu nhẹ gọn trong khung đăng nhập -->
+      <svg class="login-card-bg" viewBox="0 0 500 620" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="card-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.7" />
+            <stop offset="45%" stop-color="#fef3c7" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.55" />
+          </linearGradient>
+          <radialGradient id="card-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.65" />
+            <stop offset="50%" stop-color="#fed7aa" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#fed7aa" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="card-mt1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#64748b" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#0f766e" stop-opacity="0.06" />
+          </linearGradient>
+          <linearGradient id="card-mt2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d9488" stop-opacity="0.20" />
+            <stop offset="100%" stop-color="#059669" stop-opacity="0.08" />
+          </linearGradient>
+          <linearGradient id="card-meadow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#34d399" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0.34" />
+          </linearGradient>
+          <linearGradient id="card-water" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.35" />
+          </linearGradient>
+          <filter id="soft-mist" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+        </defs>
+
+        <rect width="500" height="620" fill="url(#card-sky)" />
+        <!-- Quầng nắng mai ấm áp sau logo -->
+        <circle cx="250" cy="86" r="135" fill="url(#card-sun)" />
+
+        <!-- Mây sương bảng lảng -->
+        <ellipse cx="110" cy="145" rx="95" ry="22" fill="rgba(255,255,255,0.65)" filter="url(#soft-mist)" />
+        <ellipse cx="395" cy="120" rx="105" ry="24" fill="rgba(255,255,255,0.6)" filter="url(#soft-mist)" />
+
+        <!-- Dãy núi xa mờ sương -->
+        <path d="M -20 475 Q 75 395 170 445 Q 270 375 375 435 Q 450 395 520 430 L 520 620 L -20 620 Z" fill="url(#card-mt1)" filter="url(#soft-mist)" />
+        <path d="M -20 505 Q 95 445 215 490 Q 335 435 440 485 Q 485 465 520 478 L 520 620 L -20 620 Z" fill="url(#card-mt2)" />
+
+        <!-- Sương sớm chân núi -->
+        <rect x="-10" y="485" width="520" height="45" fill="rgba(255,255,255,0.45)" filter="url(#soft-mist)" />
+
+        <!-- Đồi lúa & thảm cỏ xanh dịu -->
+        <path d="M -10 520 Q 140 492 280 522 Q 410 500 510 518 L 510 625 L -10 625 Z" fill="url(#card-meadow)" />
+
+        <!-- Dòng sông quê lượn mềm ở chân thẻ -->
+        <path d="M 160 522 C 215 538, 125 566, 235 590 C 315 607, 255 616, 330 625 L 435 625 C 345 608, 375 585, 290 568 C 215 552, 260 534, 200 522 Z" fill="url(#card-water)" />
+
+        <!-- Bóng tre & rặng cây mềm mại hai bên góc dưới -->
+        <g opacity="0.28" fill="#065f46" filter="url(#soft-mist)">
+          <circle cx="28" cy="548" r="34" />
+          <circle cx="62" cy="560" r="28" />
+          <circle cx="468" cy="546" r="36" />
+          <circle cx="432" cy="562" r="26" />
+        </g>
+
+        <!-- Lá tre thanh mảnh góc dưới phải & trái (không mờ) -->
+        <g stroke="#047857" stroke-width="1.4" fill="none" opacity="0.28" stroke-linecap="round">
+          <path d="M 14 620 Q 22 570 36 534" />
+          <path d="M 28 620 Q 38 575 48 545" />
+          <path d="M 484 620 Q 474 568 456 530" />
+          <path d="M 468 620 Q 460 578 446 544" />
+        </g>
+
+        <!-- Lớp phủ trắng mờ phía trên giúp chữ và ô nhập liệu luôn sắc nét -->
+        <rect width="500" height="440" fill="rgba(255,255,255,0.42)" />
+      </svg>
+
+      <div class="login-card-inner">
+        <div class="login-header">
         <div class="login-svg-wrap" style="padding:4px;overflow:hidden;">
           <img class="app-logo-img" alt="Logo Trường TH &amp; THCS Phước Hưng" style="width:100%;height:100%;object-fit:contain;border-radius:18px;" />
         </div>
@@ -1085,8 +1180,9 @@
         </button>
       </form>
 
-      <div class="login-footer-note">
-        Tiến độ học tập, Sổ tay câu sai và Kết quả thi thử được lưu tự động theo từng học sinh trên trình duyệt.
+        <div class="login-footer-note">
+          Tiến độ học tập, Sổ tay câu sai và Kết quả thi thử được lưu tự động theo từng học sinh trên trình duyệt.
+        </div>
       </div>
     </div>
   </section>
